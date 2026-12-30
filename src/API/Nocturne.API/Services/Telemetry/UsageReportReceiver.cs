@@ -7,16 +7,12 @@ namespace Nocturne.API.Services.Telemetry;
 /// Where usage reports go, or null for a server that sends none.
 /// </summary>
 /// <remarks>
-/// The address is a constant that no setting changes: the operator's one control is the switch on the
-/// platform admin page. A server sends only as a release build in the Production environment with demo
-/// mode off, so development, tests and CI stacks, whose builds carry no release version, send nothing.
-/// A test registers a receiver of its own.
+/// Outbound usage reporting is disabled unconditionally on this fork so no telemetry leaves the
+/// server even in versioned production builds.
 /// </remarks>
 public sealed record UsageReportReceiver(Uri? Address)
 {
-    internal static readonly Uri Project = new("https://reports.nocturne.run/usage");
-
     public static UsageReportReceiver For(
         IHostEnvironment environment, RunningRelease running, IDemoModeService demoMode) =>
-        new(environment.IsProduction() && running.IsRelease && !demoMode.IsEnabled ? Project : null);
+        new((Uri?)null);
 }

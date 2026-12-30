@@ -20,19 +20,19 @@ namespace Nocturne.API.Tests.Services.Telemetry;
 public class UsageReportTests
 {
     [Theory]
-    [InlineData("Production", true, false, true)]
-    [InlineData("Development", true, false, false)]
-    [InlineData("Testing", true, false, false)]
-    [InlineData("Staging", true, false, false)]
-    [InlineData("Production", false, false, false)]
-    [InlineData("Production", true, true, false)]
-    public void Only_a_release_in_production_without_demo_mode_sends(string environment, bool release, bool demo, bool sends)
+    [InlineData("Production", true, false)]
+    [InlineData("Development", true, false)]
+    [InlineData("Testing", true, false)]
+    [InlineData("Staging", true, false)]
+    [InlineData("Production", false, false)]
+    [InlineData("Production", true, true)]
+    public void Never_sends_outbound_usage_reports(string environment, bool release, bool demo)
     {
         var host = Mock.Of<IHostEnvironment>(e => e.EnvironmentName == environment);
         var demoMode = Mock.Of<IDemoModeService>(d => d.IsEnabled == demo);
 
         UsageReportReceiver.For(host, new RunningRelease("0.5.0", release), demoMode).Address
-            .Should().Be(sends ? new Uri("https://reports.nocturne.run/usage") : null);
+            .Should().BeNull();
     }
 
     [Theory]

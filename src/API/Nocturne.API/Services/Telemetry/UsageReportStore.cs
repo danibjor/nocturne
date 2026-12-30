@@ -29,7 +29,7 @@ public sealed class UsageReportStore(INocturneDbContextFactory contexts, TimePro
         return await db.PlatformSettings.AsNoTracking()
             .Where(s => s.Category == Category)
             .Select(s => (bool?)s.Enabled)
-            .SingleOrDefaultAsync(ct) ?? true;
+            .SingleOrDefaultAsync(ct) ?? false;
     }
 
     /// <summary>
