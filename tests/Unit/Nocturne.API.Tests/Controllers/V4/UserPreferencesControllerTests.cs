@@ -138,6 +138,20 @@ public class UserPreferencesControllerTests
     }
 
     [Fact]
+    public async Task UpdatePreferences_acceptsNorwegianBokmalLanguage()
+    {
+        var (controller, _) = NewController();
+
+        var result = await controller.UpdatePreferences(new UpdateUserPreferencesRequest
+        {
+            PreferredLanguage = "nb",
+        });
+
+        OkValue(result).PreferredLanguage.Should().Be("nb");
+        OkValue(await controller.GetPreferences()).PreferredLanguage.Should().Be("nb");
+    }
+
+    [Fact]
     public async Task UpdatePreferences_mergesPartial_withoutClobberingUnsetFields()
     {
         var (controller, _) = NewController();
